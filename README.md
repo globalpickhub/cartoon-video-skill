@@ -32,6 +32,15 @@ and art style — and it builds a complete production plan:
   one key word highlighted in gold (#D4AF37).
 - **Title ideas, thumbnail guidance, description/tags and a quality
   checklist** — everything needed before you press render.
+- **Character-lock block + reference protocol** — the exact locked identity
+  text pasted into every image/video prompt, plus how to feed a hero reference
+  image so Claude/the model recognizes the same character in every scene,
+  with per-scene consistency checks and reject/regenerate rules.
+- **Claude execution checklists** — scene-taking (shot, camera, mouth/lip-sync
+  line, background, transition per scene), editing (beat cuts, animated
+  gold-keyword subtitles, music under voice, SFX on every action, loudness,
+  16:9 + 9:16 export) and voice (singing/talking direction, lip-sync timing,
+  English/Bangla), plus a one-command prompt to paste into Claude.
 - **Copy all** or **download the plan as a .txt file**. One-click example
   preset (Milo the fox cub & Pip the bird) shows a finished plan instantly.
 
@@ -52,10 +61,20 @@ scripts/storyboards/prompts; rendering needs image/video/voice tools.
 ## Use it in Claude
 
 Download [SKILL.md](SKILL.md), attach it to a Claude project (or add it as a
-Claude Skill named `cartoon-video`), then prompt e.g. *"Using the skill,
-make a 3-minute nursery rhyme about colors, audience 2–4"* or *"plan a
-6-minute no-dialogue slapstick episode with scene prompts."* Full install
-guide + prompt examples: SKILL.md section 24.
+Claude Skill named `cartoon-video`), attach your hero reference image, then
+give ONE command, e.g. *"Make a 3-minute nursery rhyme with the PickHub Kids
+hero about colors. Audience 2–4, English, 16:9. Follow the skill:
+character-lock in every prompt, timed scene table, original lyrics, voice +
+lip-sync lines, animated gold-keyword subtitles, music + SFX, edit and
+export. Run the delivery checklist before giving me the video."*
+
+Claude then runs the production itself: recognizes and locks the character
+(same face, hair, outfit in every scene), takes the scenes, directs singing/
+talking voice with mouth movement, edits with subtitles/music/SFX, and
+self-checks before delivery. Honest limit: rendering and singing need
+connected generation tools, and true AI video can be region-blocked — then
+you get the complete production-ready package for an external video tool.
+Full workflow: SKILL.md sections 24 and 26–31.
 
 ## SKILL.md — the full playbook
 
@@ -69,6 +88,11 @@ playbook a human creator or an AI assistant can follow end to end:
 - Voice direction, subtitle style, sound/music, thumbnail & title formulas
 - Quality checklist, common-mistakes-and-fixes table, and a fully worked
   example scene
+- **Claude execution workflow (sections 26–31):** character recognition
+  bible with locked identity block + reference-image protocol, scene-taking
+  templates for image/video generators, step-by-step editing, voice/lip-sync
+  direction, one-command prompts, and a delivery checklist (same character?
+  mouth moving? eye-catching background? motion + sound? subtitles?)
 
 ## Example
 

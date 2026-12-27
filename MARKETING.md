@@ -13,7 +13,12 @@ no link-dropping in other people's communities.
    free tool + store.
 3. **Pro pack (Template Store, 19 USDT)** — filled templates per format
    (rhyme, moral song, slapstick, story, vehicle, compilation), character
-   bible template, lyric templates, chaptering sheet. Payment: Binance Pay /
+   bible + character-lock/reference protocol, scene-taking, edit and voice/
+   lip-sync checklists, one-command Claude prompts, lyric templates,
+   chaptering sheet. Selling point, stated honestly: Claude recognizes your
+   hero from a reference image, keeps the same face/outfit in every scene,
+   takes the scenes, directs voice and edits — rendering/singing still need
+   connected generation tools. Payment: Binance Pay /
    BEP20 USDT only; manual delivery by email after payment confirmation.
 4. **Bundle upsell (29 USDT)** — cartoon + 3D + Shorts packs.
 
@@ -44,13 +49,14 @@ Subscribe to Global Pick Hub for more useful finds.
 ### Facebook
 Free cartoon skill for creators 🎬 Nursery rhymes, moral songs, no-dialogue
 slapstick, vehicle learning songs, 35-minute compilations — one skill file
-plans it all: characters that stay consistent, scene prompts, original
-lyrics, subtitles. Try it free: https://globalpickhub.github.io/cartoon-video-skill/
+and Claude runs the production: recognizes your hero from a reference image
+(same face/outfit every scene), takes the scenes, directs singing voice with
+lip-sync, edits with animated subtitles, music + SFX. Try it free: https://globalpickhub.github.io/cartoon-video-skill/
 
 ### X
-Making kids' cartoons? I open-sourced my full production skill: character
-bible, song structure, slapstick gag chains, compilation chaptering — Shorts
-to 35-min videos. Free: https://globalpickhub.github.io/cartoon-video-skill/
+Making kids' cartoons? I open-sourced my full production skill: character-
+lock so Claude keeps the same hero every scene, scene-taking, voice/lip-sync,
+edit checklist, compilation chaptering — Shorts to 35-min videos. Free: https://globalpickhub.github.io/cartoon-video-skill/
 #Cartoon #KidsYouTube #ContentCreator
 
 ### Pinned comment (own videos)

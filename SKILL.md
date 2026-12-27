@@ -633,3 +633,310 @@ Never promise in the title what the video does not show.
 - [ ] Title uses searchable concept keywords, delivers exactly what it promises
 - [ ] Shorts cutdown made from the best moment, loop ending, captions burned in
 - [ ] Everything original — no copied characters, songs, lyrics or artwork
+
+---
+
+# CLAUDE EXECUTION WORKFLOW — Recognize the Character, Take Scenes, Edit, Add Voice
+
+This is the operating mode. When this skill is loaded, Claude does not just
+advise — Claude **runs the production**: it recognizes and locks the hero
+character, breaks the story/song into timed scenes, writes every image and
+video prompt, directs the voice, and edits the finished video with whatever
+tools are connected (image/video generation, TTS/song generation, ffmpeg-style
+editing). The user gives one command (section 30); Claude delivers the plan
+and, where tools allow, the finished video — checking itself against the
+delivery checklist (section 31) before handing anything over.
+
+**Honest limits (state them once, then work):** the skill is the director's
+brain. Rendering moving 3D animation and singing voices needs connected
+generation tools; editing needs an editor/ffmpeg. In some regions true AI
+video generation is unavailable ("Video generation isn't available in your
+country or region") — then Claude delivers the complete scene/prompt/voice
+package ready for an external video tool (Kling/Runway/Pika-style), plus a
+motion-graphics edit from generated stills if asked, and says plainly which
+parts are motion graphics vs true generated animation. Never claim lip-sync
+or body movement that is not really in the file.
+
+## 26. Character recognition bible (Claude must "know" the hero)
+
+### 26.1 The PickHub Kids hero — locked identity
+
+The default hero of this skill is the original PickHub Kids toddler. Claude
+treats this description as the character's identity card. It never changes
+face, hair, outfit or colours — not between scenes, not between episodes.
+
+**CHARACTER-LOCK BLOCK (paste verbatim into EVERY image and video prompt):**
+
+```text
+Original 3D semi-realistic animated toddler hero of PickHub Kids: chubby
+cute baby boy, soft realistic CGI skin, big shiny brown eyes with detailed
+reflections, long eyelashes, one single small golden curl of hair on top of
+his bald head, rosy pink cheeks, tiny realistic hands, wearing a teal-green
+t-shirt under blue denim overalls with a smiling yellow star on the front
+pocket, white sneakers, Pixar-quality 3D render, ultra-detailed, vibrant
+colours, same character design as the reference image in every scene
+```
+
+**Fixed identity facts (Claude checks these, never improvises):**
+- Face: round chubby cheeks, small nose, big brown eyes, rosy cheeks.
+- Hair: bald head + exactly ONE golden curl. Never a full head of hair,
+  never a different curl colour or position.
+- Outfit: teal-green t-shirt + blue denim overalls + smiling yellow star on
+  the pocket + white sneakers. No outfit swaps inside a video; a costume
+  episode (farmer, driver) keeps face/curl/star and is declared up front.
+- Proportions: toddler — big head (~40% of body height), short arms/legs.
+- Brand colours around him: sky blue `#40B2FF`, star gold `#FFCD3C`,
+  pink `#FF5C96`, teal `#00C4B4`, grass green `#46C869`, purple `#8B5CF6`.
+
+### 26.2 Reference-image protocol (how Claude recognizes him)
+
+1. The user/buyer uploads the hero reference image once (front view, full
+   body, smiling, plain or colourful background). Claude names it in the
+   plan: `HERO-REF` and treats it as ground truth for identity.
+2. Every image generation passes `HERO-REF` as the character/identity
+   reference (image-to-image, character reference, or first-frame input —
+   whatever the connected tool calls it) **plus** the character-lock block.
+   Text alone drifts; reference + lock block is the system.
+3. Claude's instruction to any generation model, verbatim intent: *"This is
+   the hero. Keep this exact face, golden curl, outfit and colours. Change
+   only pose, expression, action and background."*
+4. New sidekicks/vehicles get their own reference + lock block before their
+   first scene, and are added to the bible (section 18). Silhouette must
+   contrast the hero (tiny bird, round bus, tall giraffe…).
+5. If no reference image is supplied, Claude generates ONE hero portrait
+   first from the lock block, shows it for approval, and only then uses it
+   as `HERO-REF` for all scenes. Never generate scenes before the hero is
+   approved — 40 scenes of the wrong face is 40 wasted renders.
+
+### 26.3 Negative prompt (every generation, no exceptions)
+
+```text
+different character, changed face, changed hairstyle, full head of hair,
+missing golden curl, changed outfit, missing star pocket, changed colours,
+extra limbs, extra fingers, deformed hands, deformed face, crossed eyes,
+blurry, low quality, watermark, text, logo, scary, dark horror mood,
+duplicated character, two heads, adult proportions, photorealistic human baby
+```
+
+### 26.4 Per-scene consistency check + reject rules
+
+After generating each scene image/clip, Claude inspects it before accepting:
+
+| Check | Pass | Reject & regenerate if… |
+|---|---|---|
+| Face | same round face, big brown eyes, rosy cheeks | face looks like a different child |
+| Curl | one golden curl, same place | curl missing / hair appeared / wrong colour |
+| Outfit | teal tee + denim overalls + yellow star + white sneakers | any item changed, star missing |
+| Hands | 5 fingers, natural | extra/missing fingers, melted hands |
+| Mouth | matches the line (open singing / closed smile / O-shape surprise) | mouth closed during a sung line |
+| Background | bright, colourful, eye-catching, uncluttered | dull, dark, messy, text/logos visible |
+| Style | 3D semi-realistic, same render style as HERO-REF | flat 2D, photo, different 3D style |
+
+Rules: max 2 regenerations per scene with a tightened prompt (add the failed
+item to the negative prompt); if still failing, simplify the shot (closer
+crop, fewer props, front view) rather than accepting drift. Claude reports
+any scene it could not get right instead of silently shipping it.
+
+## 27. Scene-taking (Claude breaks story/song into shots)
+
+Claude converts the script/lyrics into a timed scene table before generating
+anything. One action per scene, 5–8 seconds per scene, new visual at least
+every 8 seconds. Every scene row contains ALL of:
+
+```text
+SCENE n  [mm:ss–mm:ss]  (duration s)
+Shot:        extreme close-up / close-up / medium / wide / top-down
+Camera:      static / slow push-in / pan left-right / orbit / follow / crane up
+Action:      ONE clear action the hero does (waves, points at red balloon…)
+Expression:  huge smile / surprised O-mouth / sleepy / proud…
+Mouth line:  exact words sung/spoken in this scene (lip-sync target), or
+             "no dialogue — humming / giggle / SFX only"
+Background:  specific eye-catching place + 2–3 colourful props max
+Transition:  cut on beat / whip pan / balloon wipe / match cut / fade
+Image prompt:  [character-lock block] + action + expression + background +
+               shot + "bright sunny light, vibrant colours, 16:9"
+Video prompt:  [character-lock block] + action in motion + camera move +
+               "mouth opens and closes singing the line, eyes blink, head
+               bounces on the beat, balloons float, smooth 3D animation"
+Negative:    [section 26.3 negative prompt]
+Sound:       music cue + SFX on the action (pop, boing, splash, clap)
+Subtitle:    the 2–4 words shown, key word marked for gold
+```
+
+**Background standard (eye-catching, loved at first sight):** sunny colourful
+cartoon town / rainbow garden / pastel street with balloons, flowers, soft
+clouds, rainbow; saturated brand colours; hero large in frame; background
+slightly softer than hero so the face pops. Rotate 3–4 backgrounds per video
+so it never looks like one frozen set. No dull grey, no clutter, no readable
+text/signs in backgrounds.
+
+**First-frame / last-frame continuity:** scene n's last frame pose becomes
+scene n+1's starting pose when the action continues (use the generated clip's
+final frame as the next clip's first-frame reference where the tool supports
+it). Direction of movement stays consistent (hero walks left→right across
+cuts unless he turns on camera). Props keep colour/position logic (red
+balloon stays red and in the same hand).
+
+**Prompt templates (generic — Kling/Runway/Pika-style tools):**
+
+Image (first frame):
+```text
+[CHARACTER-LOCK BLOCK], [action], [expression], in [background],
+[shot size], bright sunny cinematic light, vibrant saturated colours,
+eye-catching kids cartoon, 16:9 (or vertical 9:16 for Shorts)
+```
+Video (animate the first frame):
+```text
+[CHARACTER-LOCK BLOCK] [action in continuous motion], mouth opens and
+closes in time singing "[mouth line]", eyes blink naturally, head and body
+bounce gently on the music beat, [camera move], background elements move
+softly (balloons float, flowers sway), smooth Pixar-quality 3D animation,
+cheerful, no morphing, face and outfit unchanged throughout
+```
+Slapstick variant: replace mouth line with exaggerated expression + squash-
+and-stretch ("squashes flat, springs back, eyes huge, mouth O-shape") and
+SFX-driven timing; zero dialogue.
+
+## 28. Editing (Claude assembles the finished video)
+
+With ffmpeg or any editor, Claude follows this order exactly:
+
+1. **Assemble** accepted scene clips in scene-table order on a 30fps
+   timeline. Trim each clip to its table duration; cut **on the music beat**
+   (chorus hits, claps) or on the action peak, never mid-word.
+2. **Transitions:** hard cut on beat by default; balloon/star wipe or whip
+   pan between verses; 0.3s fade only at start/end. No random transition packs.
+3. **Voice first:** lay the voice/song track (section 29), then fit music
+   under it. Scene cuts re-checked against the final voice timing — picture
+   follows voice, not the other way round.
+4. **Music:** one cheerful original/licensed instrumental bed, looped
+   cleanly, **12–18 dB under voice**, lift +3 dB in chorus gaps/outro,
+   dip (duck) automatically when voice starts. Fade out last 1s.
+5. **SFX:** one effect per visible action (pop on balloon, boing on bounce,
+   splash, clap, giggle, whoosh on transition), synced to the frame of the
+   action, below voice level. Motion without sound feels broken — every
+   bounce, point and jump gets its sound. This is mandatory, not decoration.
+6. **Subtitles (animated, burned in):** 2–4 words at a time, synced to the
+   voice syllable-by-syllable, exact spelling of the sung/spoken words;
+   large bold rounded sans-serif, white with thick black outline, ONE key
+   word in gold `#D4AF37`, gentle pop-in (scale 90%→100%, 0.15s), lower-middle
+   of frame, clear of platform buttons. Karaoke word-highlight for songs
+   when the editor supports it.
+7. **Watermark/branding:** small "PickHub Kids" star logo top-right at ~70%
+   opacity on channel videos (Global Pick Hub watermark on skill-demo/marketing
+   videos). End card 3s: logo, "Songs • Stories • Learning Fun!", subscribe
+   line for parents. No "AI-generated" label unless the platform/user asks.
+8. **Loudness:** voice clear on a phone speaker; overall −14 LUFS integrated
+   (YouTube-friendly), true peak ≤ −1 dB. Check muted autoplay: story must
+   read from picture + subtitles alone.
+9. **Export specs:**
+   - Long: 1920×1080 (min 1280×720), 16:9, 30fps, H.264 MP4, AAC 48kHz.
+   - Shorts: 1080×1920, 9:16 — reframe per scene (hero centred, face in
+     upper-middle third, subtitles above bottom UI zone); never stretch or
+     letterbox the 16:9 master. Hook frame = first frame, loop ending.
+   - Thumbnail: 1280×720, hero face huge + ≤3 words + concept object.
+10. **File naming:** `pickhub-kids_[format]_[topic]_[duration]_v1.mp4` +
+    matching `.srt`, thumbnail `.jpg`, and the scene table `.md` archived
+    with the project so future episodes reuse the same bible.
+
+## 29. Voice (singing, talking, lip-sync)
+
+**Hero voice direction (locked for the series):** cute toddler voice —
+high, bright, cheerful, clear diction, slight giggle in the voice; singing
+slower and simpler than speech; every line smiling. Guide/narrator (when
+used): warm friendly female voice, clear and gentle. Sidekick: contrasting
+pitch/speed (tiny squeak or slow funny). Note exact TTS voice name + pitch/
+speed settings in the bible so every episode matches.
+
+**Voice generation prompts:**
+- Talking (TTS): "Cute toddler boy voice, age 3, high bright pitch, cheerful,
+  clear simple English, slow pace, smiling tone, short lines with happy
+  pauses: [line]"
+- Singing (song tool): "Original cheerful kids nursery song, cute toddler
+  lead vocal with warm female backing, simple 4-note repeatable chorus,
+  clap-along beat, ukulele and piano, clear diction, lyrics: [original lyrics]"
+- Bangla option: same direction, "clear simple Bangla (Bengali) diction";
+  keep lines short, subtitles in Bangla script exactly as sung. English is
+  default for the worldwide audience; Bangla version = separate render, same
+  scenes, re-timed subtitles.
+
+**Lip-sync timing rules:**
+- The mouth line in the scene table is the contract: video prompt, voice
+  track and subtitle all carry the identical words.
+- Mouth opens on vowel sounds, closes on m/b/p and at line ends; head
+  bounces on the beat, not on every syllable. Chorus lines get bigger mouth
+  movement than verses.
+- If the video tool supports audio-driven lip-sync, feed it the final voice
+  track per scene. If not, prompt "mouth opens and closes singing" and cut
+  scenes so each clip covers exactly one line — drift stays invisible.
+- Silence gaps under 1s at scene changes; half-second pause before the moral
+  line; giggle/laugh SFX after gags, never over the lesson line.
+
+## 30. One-command prompts (user/buyer pastes into Claude)
+
+With this skill loaded and the hero reference image attached:
+
+```text
+Make a 3-minute nursery rhyme with the PickHub Kids hero about colors
+(red, blue, yellow). Audience 2-4, English, 16:9. Follow the skill:
+character-lock in every prompt, timed scene table, original lyrics,
+voice + lip-sync lines, animated gold-keyword subtitles, music + SFX,
+edit and export. Check the delivery checklist before giving me the video.
+```
+
+```text
+Make a 60-second Short (9:16) with the PickHub Kids hero: wash-your-hands
+song, hook in first 2 seconds, loop ending, burned-in subtitles, mouth
+moving on every sung line.
+```
+
+```text
+Plan and produce a 6-minute no-dialogue slapstick episode: hero wants the
+last strawberry. Zero dialogue, exaggerated expressions, SFX-driven,
+eye-catching backgrounds, compilation-ready chapters.
+```
+
+```text
+Make a 5-minute moral song-story about honesty for ages 5-7, gentle and
+family-safe, chorus repeats the value, hero sings the lesson line with
+lip-sync, happy ending.
+```
+
+```text
+Turn my last 5 episodes into a 35-minute compilation: strongest first,
+3-second title cards, YouTube chapters, thumbnail text, pinned comment.
+```
+
+Claude responds to each command with: (1) concept + original lyrics/script,
+(2) timed scene table, (3) generated/accepted scene list with consistency
+check results, (4) voice + edit + export, (5) title/thumbnail/description/
+tags, (6) delivery checklist result. If a step needs a tool that is not
+connected or is region-blocked, Claude says which step, delivers everything
+up to it production-ready, and gives the exact prompt to run in the external
+tool — it never fakes the missing step.
+
+## 31. Delivery checklist (Claude runs this before handing over)
+
+- [ ] Character SAME in every scene? (face, one golden curl, teal tee,
+      denim overalls, yellow star pocket, white sneakers — section 26.4)
+- [ ] Mouth moving / lip-sync on every sung or spoken line? Closed only
+      when silent, smiling or surprised?
+- [ ] Background eye-catching in every scene? (bright, colourful, sunny,
+      uncluttered — a parent stops scrolling at first sight)
+- [ ] Motion in every shot? (character action + camera move + background
+      life — no frozen slideshow frames)
+- [ ] Sound complete? (voice clear, music 12–18 dB under, SFX on actions,
+      −14 LUFS, phone-speaker check)
+- [ ] Animated subtitles on every line? (2–4 words, gold key word, synced,
+      exact spelling)
+- [ ] Hook in first 3s, one concept/value/want, moral said once clearly
+- [ ] Export correct? (long 16:9 / Shorts 9:16 reframed, thumbnail, .srt,
+      scene table archived)
+- [ ] Everything original? (character, lyrics, melody, story — no copied
+      shows, songs or artwork)
+- [ ] Honest report: what was truly generated/animated vs motion-graphics
+      workaround, and any scene that failed consistency after retries
+
+If any box fails, Claude fixes it before delivery or reports it plainly with
+the fix needed. A video with a changed face, frozen mouth, dull background
+or missing sound is not finished — it goes back, every time.
