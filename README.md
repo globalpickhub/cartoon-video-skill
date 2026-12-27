@@ -1,47 +1,90 @@
 # Cartoon Video Skill
 
-**Free storyboard + scene-prompt generator for cartoon creators — right in your browser.**
+**Free storyboard, dialogue & scene-prompt generator for cartoon creators — right in your browser.**
 
-Built by [Global Pick Hub](https://github.com/globalpickhub) for creators making short cartoons for YouTube Shorts, Reels and TikTok.
+▶️ **Use it live:** https://globalpickhub.github.io/cartoon-video-skill/
+
+Built by [Global Pick Hub](https://github.com/globalpickhub) for creators making
+cartoons for YouTube Shorts, Reels, TikTok and full episodes. This is the tool
+we use ourselves — built to production quality, not a toy demo.
 
 ## What it does
 
-Give it a hero, a sidekick, a setting, a problem and a lesson, and it builds:
+Give it a hero, a sidekick, a setting, a problem and a lesson — plus genre,
+audience age, duration (30s / 60s / 3 min / 5 min), format (9:16 or 16:9)
+and art style — and it builds a complete production plan:
 
-- A **character sheet** — one fixed description per character, repeated word-for-word in every prompt so your hero looks the same in every scene
-- A **5-beat story** (hook → want → fail → turn → payoff) expanded into 5, 7 or 9 scenes
-- Per scene: **visual action, dialogue line, ready-to-paste image/video prompt, camera note and sound cue**
-- Subtitle style guidance (bold, 2–4 words, gold key word) and an end-card line
+- **Character sheet** — locked description lines (outfit, colours, proportions)
+  pasted word-for-word into every prompt, so your hero looks identical in
+  every scene. This solves the #1 AI-cartoon problem: character drift.
+- **Negative prompt** — ready to paste into every generation (no extra limbs,
+  no changed outfits, no watermarks, no scary mood).
+- **Timed scene table** — scene count is automatic for your duration; every
+  scene has timing, visual action, dialogue, camera note, a full
+  ready-to-paste image/video prompt, negative prompt and sound cue.
+- **Five-beat story** — Hook (problem in the first 3 seconds) → Want → Fail →
+  Turn → Payoff, stretched correctly for Shorts and for 3–5 minute episodes,
+  with genre-specific gags (comedy, adventure, mystery, educational,
+  slice-of-life).
+- **Voice direction** — pitch, pace, energy and catchphrases per character,
+  plus dialogue-length rules matched to audience age (2–4, 5–7, 8–12, family).
+- **Subtitle style** — 2–4 words at a time, white with thick black outline,
+  one key word highlighted in gold (#D4AF37).
+- **Title ideas, thumbnail guidance, description/tags and a quality
+  checklist** — everything needed before you press render.
+- **Copy all** or **download the plan as a .txt file**. One-click example
+  preset (Milo the fox cub & Pip the bird) shows a finished plan instantly.
 
-The repo also includes **SKILL.md** — an original step-by-step workflow (story beats, character consistency, dialogue, voice direction, subtitles, export checklist) that a human creator or an AI assistant can follow.
+## SKILL.md — the full playbook
 
-## Why creators like it
+This repo also includes **[SKILL.md](SKILL.md)**, a complete professional
+playbook a human creator or an AI assistant can follow end to end:
 
-- **Consistent characters** — the #1 cartoon problem, solved by repeating exact description lines
-- **100% private** — everything runs locally in your browser; nothing is uploaded
-- **No account, no install, no cost** — one HTML file
-- **Original only** — generic characters you invent; no copyrighted characters or styles
+- Inputs checklist and character-consistency system (sheet fields, outfit /
+  colour / proportion locks, negative prompts)
+- Story structure by duration with scene counts and timings
+- Dialogue rules by age, per-scene prompt formula, camera-moves table
+- Voice direction, subtitle style, sound/music, thumbnail & title formulas
+- Quality checklist, common-mistakes-and-fixes table, and a fully worked
+  example scene
 
-## Quick start
+## Example
 
-Open `index.html` in any browser, or serve the folder:
+Input: hero **Milo** (small round orange fox cub, teal scarf), sidekick
+**Pip** (tiny blue bird, yellow cap), setting *sunny forest clearing, wooden
+bridge over a stream*, problem *the bridge planks are broken*, lesson
+*asking for help is brave*, comedy, age 5–7, 60 seconds, 9:16.
 
-```bash
-python3 -m http.server 8000
-# then visit http://localhost:8000
-```
+Output: 10 timed scenes — hook at 0:00 with the broken bridge, Milo's failed
+solo jump, Pip's "together!" idea, teamwork repair, payoff and moral — each
+with dialogue, camera note and a copy-paste prompt repeating Milo's and Pip's
+locked descriptions exactly. Press **Load example** in the tool to see it.
 
-## Roadmap
+## How to use
 
-- [ ] Episode title + description + tags generator
-- [ ] Voice-direction sheet export
-- [ ] More story templates (mystery, race, birthday, first day of school)
-- [ ] Subtitle (.srt) export from the dialogue lines
+1. Open the [live tool](https://globalpickhub.github.io/cartoon-video-skill/)
+   (or open `index.html` locally — one file, no install, no account).
+2. Fill in characters and story, or press **Load example** and edit.
+3. Press **Generate full storyboard**, then **Copy all** or **Download .txt**.
+4. Paste each scene prompt into your favourite image/video generator, keeping
+   the locked character lines untouched. Generate dialogue with the voice
+   notes, add gold-keyword subtitles, and run the quality checklist.
+
+Everything runs locally in your browser — nothing is uploaded, nothing is
+tracked.
+
+## Want more templates?
+
+Ready-made packs (10 cartoon storyboard templates, 3D product shot lists,
+Shorts posting + subtitle pack) live in the Global Pick Hub Template Store:
+**https://globalpickhub.github.io/template-store/**
 
 ## Contributing
 
-Ideas and pull requests are welcome. If this saved you time, a ⭐ helps other creators find it.
+Ideas and pull requests are welcome. If this saved you time, a ⭐ helps other
+creators find it.
 
 ## License
 
-MIT — free to use, modify and share.
+MIT — free to use, modify and share. Original characters only: never copy
+characters, styles or dialogue from existing shows.

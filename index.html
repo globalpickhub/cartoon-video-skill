@@ -3,114 +3,358 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cartoon Video Skill — Free Storyboard & Scene Prompt Generator</title>
-<meta name="description" content="Free browser tool for cartoon creators: turn a hero, sidekick, setting and lesson into a scene-by-scene storyboard with dialogue and consistent character prompts. No sign-up.">
+<title>Cartoon Video Skill — Free Storyboard, Dialogue & Scene Prompt Generator</title>
+<meta name="description" content="Free browser tool for cartoon creators: hero, sidekick, genre, audience age and lesson become a full scene-by-scene storyboard with timings, dialogue, camera notes and consistent character prompts. No sign-up, runs locally.">
 <style>
-:root{--navy:#0b1f3a;--gold:#d4af37;--bg:#f6f8fc;--card:#fff;--text:#16233a;--muted:#5b6b82}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
-header{background:linear-gradient(135deg,var(--navy),#173a6b);color:#fff;padding:42px 20px;text-align:center}
-header h1{margin:0 0 8px;font-size:clamp(28px,5vw,44px)}header h1 span{color:var(--gold)}
-header p{margin:0 auto;max-width:720px;opacity:.92;line-height:1.55}
-main{max-width:980px;margin:24px auto 60px;padding:0 16px;display:grid;gap:20px}
-.card{background:var(--card);border-radius:16px;padding:22px;box-shadow:0 6px 24px rgba(11,31,58,.08)}
-h2{margin:0 0 14px;font-size:21px}label{display:block;font-weight:650;margin:14px 0 6px}
-input,textarea,select{width:100%;padding:12px;border:1px solid #cfd9e8;border-radius:10px;font:inherit;background:#fff}
+:root{--navy:#0b1f3a;--navy2:#173a6b;--gold:#d4af37;--bg:#f4f7fc;--card:#fff;--text:#16233a;--muted:#5b6b82;--line:#d7e1f0}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+header{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--navy),var(--navy2) 60%,#1d4e89);color:#fff;padding:52px 20px 44px;text-align:center}
+header h1{margin:0 0 10px;font-size:clamp(30px,5.5vw,48px);letter-spacing:.2px}
+header h1 span{color:var(--gold)}
+header p{margin:0 auto;max-width:760px;opacity:.94;line-height:1.6;font-size:clamp(15px,2vw,17px)}
+.badges{margin-top:18px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:650}
+.badge b{color:var(--gold)}
+.blob{position:absolute;border-radius:50%;opacity:.16;background:var(--gold);animation:float 7s ease-in-out infinite}
+.blob.a{width:150px;height:150px;left:-40px;top:-50px}
+.blob.b{width:90px;height:90px;right:6%;top:18px;animation-delay:-2s}
+.blob.c{width:60px;height:60px;right:16%;bottom:-18px;animation-delay:-4s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){.blob{animation:none}}
+main{max-width:1020px;margin:26px auto 64px;padding:0 16px;display:grid;gap:20px}
+.card{background:var(--card);border-radius:18px;padding:24px;box-shadow:0 8px 28px rgba(11,31,58,.09);border:1px solid var(--line)}
+h2{margin:0 0 6px;font-size:22px}
+h2 .n{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1a1400;font-size:16px;margin-right:9px;vertical-align:-6px}
+.sub{color:var(--muted);margin:0 0 8px;line-height:1.55}
+label{display:block;font-weight:650;margin:15px 0 6px;font-size:15px}
+label small{font-weight:500;color:var(--muted)}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #c9d6ea;border-radius:11px;font:inherit;background:#fff;color:var(--text)}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(212,175,55,.45);border-color:var(--gold)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:640px){.row{grid-template-columns:1fr}}
-button{border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;background:var(--navy);color:#fff;margin:16px 8px 0 0}
-button.gold{background:var(--gold);color:#1a1400}button.ghost{background:#e9eef7;color:var(--navy)}
-.out{white-space:pre-wrap;background:#0b1f3a;color:#eef3fb;border-radius:12px;padding:16px;margin-top:16px;line-height:1.55;min-height:60px;word-break:break-word}
-small{color:var(--muted)}footer{text-align:center;color:var(--muted);padding:0 16px 36px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:700px){.row,.row3{grid-template-columns:1fr}.card{padding:18px}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+button{border:0;border-radius:11px;padding:13px 20px;font:inherit;font-weight:750;cursor:pointer;transition:transform .12s,box-shadow .12s}
+button:hover{transform:translateY(-1px)}
+button.gold{background:linear-gradient(180deg,#e6c65a,var(--gold));color:#1a1400;box-shadow:0 6px 16px rgba(212,175,55,.4)}
+button.navy{background:var(--navy);color:#fff}
+button.ghost{background:#e9eef7;color:var(--navy)}
+button:focus-visible{outline:3px solid rgba(212,175,55,.6);outline-offset:2px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.stat{background:#eef3fb;border:1px solid var(--line);border-radius:10px;padding:8px 13px;font-size:14px}
+.stat b{color:var(--navy)}
+.out{white-space:pre-wrap;word-break:break-word;background:var(--navy);color:#eef3fb;border-radius:14px;padding:18px;margin-top:16px;line-height:1.6;min-height:80px;font-size:14.5px;max-height:75vh;overflow:auto}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:14px}
+.tip{background:#f7faff;border:1px solid var(--line);border-radius:13px;padding:15px;line-height:1.55;font-size:14.5px}
+.tip b{color:var(--navy);display:block;margin-bottom:4px}
+footer{text-align:center;color:var(--muted);padding:0 16px 40px;line-height:1.7}
+footer a{color:var(--navy2);font-weight:650}
 </style>
 </head>
 <body>
 <header>
+<div class="blob a"></div><div class="blob b"></div><div class="blob c"></div>
 <h1>Cartoon Video <span>Skill</span></h1>
-<p>Free storyboard generator for cartoon creators. Give it a hero, a sidekick, a setting and a lesson — get a scene-by-scene script with dialogue and ready-to-paste image/video prompts that keep your characters looking the same in every scene. No sign-up, runs in your browser.</p>
+<p>Turn one idea into a production-ready cartoon plan: character sheet, scene-by-scene storyboard with timings, dialogue, camera notes and ready-to-paste prompts that keep your hero looking the same in every scene.</p>
+<div class="badges">
+<span class="badge"><b>Free</b> forever</span>
+<span class="badge">No sign-up</span>
+<span class="badge">Runs in your browser</span>
+<span class="badge">30s to 5 min</span>
+<span class="badge">Consistent characters</span>
+</div>
 </header>
 <main>
+
 <section class="card">
-<h2>Build your cartoon storyboard</h2>
+<h2><span class="n">1</span>Your characters</h2>
+<p class="sub">The “look” lines are pasted word-for-word into every prompt — that is the secret to consistent characters. Include outfit and colours, and never change them mid-video.</p>
 <div class="row">
-<div><label for="hero">Hero name</label><input id="hero" placeholder="e.g. Milo"></div>
-<div><label for="heroLook">Hero look (kept identical in every prompt)</label><input id="heroLook" placeholder="e.g. small round orange fox cub, teal scarf, big amber eyes"></div>
+<div><label for="hero">Hero name</label><input id="hero" placeholder="e.g. Milo" autocomplete="off"></div>
+<div><label for="heroLook">Hero look <small>(locked in every prompt)</small></label><input id="heroLook" placeholder="e.g. small round orange fox cub, cream belly, big amber eyes, teal scarf" autocomplete="off"></div>
 </div>
 <div class="row">
-<div><label for="sidekick">Sidekick name</label><input id="sidekick" placeholder="e.g. Pip"></div>
-<div><label for="sideLook">Sidekick look</label><input id="sideLook" placeholder="e.g. tiny blue bird with a yellow cap, nervous and funny"></div>
+<div><label for="sidekick">Sidekick name</label><input id="sidekick" placeholder="e.g. Pip" autocomplete="off"></div>
+<div><label for="sideLook">Sidekick look <small>(locked in every prompt)</small></label><input id="sideLook" placeholder="e.g. tiny round blue bird, yellow cap, small orange beak" autocomplete="off"></div>
 </div>
 <div class="row">
-<div><label for="setting">Setting</label><input id="setting" placeholder="e.g. a sunny forest clearing with a wooden bridge over a stream"></div>
-<div><label for="lesson">Lesson / moral</label><input id="lesson" placeholder="e.g. asking for help is brave"></div>
+<div><label for="heroTrait">Hero personality</label><input id="heroTrait" placeholder="e.g. brave, cheerful, a little too confident" autocomplete="off"></div>
+<div><label for="sideTrait">Sidekick personality</label><input id="sideTrait" placeholder="e.g. nervous, funny, fast-talking" autocomplete="off"></div>
+</div>
+</section>
+
+<section class="card">
+<h2><span class="n">2</span>Your story</h2>
+<div class="row">
+<div><label for="setting">Setting <small>(one main place)</small></label><input id="setting" placeholder="e.g. a sunny forest clearing with a wooden bridge over a stream" autocomplete="off"></div>
+<div><label for="problem">The problem <small>(visible in the first shot)</small></label><input id="problem" placeholder="e.g. the bridge planks are broken and they must cross the stream" autocomplete="off"></div>
 </div>
 <div class="row">
-<div><label for="problem">The problem (hook)</label><input id="problem" placeholder="e.g. the bridge is broken and they must cross the stream"></div>
+<div><label for="lesson">Lesson / moral <small>(one short sentence)</small></label><input id="lesson" placeholder="e.g. asking for help is brave" autocomplete="off"></div>
+<div><label for="genre">Genre</label>
+<select id="genre">
+<option value="comedy" selected>Comedy</option>
+<option value="adventure">Adventure</option>
+<option value="mystery">Mystery</option>
+<option value="educational">Educational</option>
+<option value="slice">Slice of life / friendship</option>
+</select></div>
+</div>
+<div class="row3">
+<div><label for="age">Audience age</label>
+<select id="age">
+<option value="2-4">2–4 years (very simple words)</option>
+<option value="5-7" selected>5–7 years</option>
+<option value="8-12">8–12 years</option>
+<option value="family">Family / all ages</option>
+</select></div>
 <div><label for="duration">Duration</label>
-<select id="duration"><option value="5">30 seconds (5 scenes)</option><option value="7" selected>45 seconds (7 scenes)</option><option value="9">60 seconds (9 scenes)</option></select></div>
+<select id="duration">
+<option value="30">30 seconds (Short)</option>
+<option value="60" selected>60 seconds (Short)</option>
+<option value="180">3 minutes (episode)</option>
+<option value="300">5 minutes (episode)</option>
+</select></div>
+<div><label for="aspect">Format</label>
+<select id="aspect">
+<option value="9:16" selected>Vertical 9:16 (Shorts/Reels)</option>
+<option value="16:9">Wide 16:9 (YouTube episode)</option>
+</select></div>
 </div>
-<button class="gold" id="gen">Generate storyboard</button>
-<button class="ghost" id="copy">Copy all</button>
-<div class="out" id="out">Fill in your hero and press Generate.</div>
-<p><small>Tip: the hero/sidekick look lines are repeated word-for-word in every prompt — that is what keeps characters consistent. Pair this with SKILL.md in the repo for the full workflow.</small></p>
+<div class="row">
+<div><label for="style">Art style <small>(same words in every prompt)</small></label>
+<select id="style">
+<option value="2D flat cartoon style, thick clean outlines, soft pastel colours, bright natural light" selected>2D flat cartoon, thick outlines, pastel</option>
+<option value="soft watercolour storybook cartoon style, gentle edges, warm colours, bright natural light">Watercolour storybook</option>
+<option value="cute chibi cartoon style, huge heads, tiny bodies, glossy colours, bright studio light">Cute chibi</option>
+<option value="claymation stop-motion style, handmade clay characters, soft studio light">Claymation / stop-motion</option>
+<option value="bright 3D animated cartoon style, smooth rounded shapes, soft cinematic light">3D animated cartoon</option>
+</select></div>
+<div><label for="scenesOut">Scene count</label>
+<input id="scenesOut" readonly value="Auto: 10 scenes × ~6s">
+</div>
+</div>
+<div class="btns">
+<button class="gold" id="gen" type="button">Generate full storyboard</button>
+<button class="navy" id="preset" type="button">Load example</button>
+<button class="ghost" id="clear" type="button">Clear</button>
+</div>
+<div class="stats" id="stats" hidden></div>
+</section>
+
+<section class="card">
+<h2><span class="n">3</span>Your production plan</h2>
+<p class="sub">Character sheet, negative prompt, timed scene table, voice + subtitle notes, title ideas and a quality checklist — copy it or download it as a text file.</p>
+<div class="btns" style="margin-top:4px">
+<button class="gold" id="copy" type="button">Copy all</button>
+<button class="navy" id="download" type="button">Download .txt</button>
+</div>
+<div class="out" id="out">Press “Load example” to see a finished plan, or fill in your own hero and press Generate.</div>
+</section>
+
+<section class="card">
+<h2>Pro tips from the playbook</h2>
+<div class="tips">
+<div class="tip"><b>Hook in 3 seconds</b>The problem must be visible in the very first shot. No slow intro, no logo first.</div>
+<div class="tip"><b>Never paraphrase</b>Paste the locked character line into every prompt exactly. Retyping it is what makes characters drift.</div>
+<div class="tip"><b>One action per scene</b>“Runs, jumps and swims” makes mushy animation. Split it into three clean scenes.</div>
+<div class="tip"><b>Short dialogue</b>3–8 words per line for young viewers. One speaker at a time, moral said once at the end.</div>
+<div class="tip"><b>Gold subtitle word</b>2–4 words at a time, white with thick black outline, one key word in gold (#D4AF37).</div>
+<div class="tip"><b>Rule of three</b>Fail, fail bigger, fail silliest — then the turn. That rhythm carries 3–5 minute episodes.</div>
+</div>
 </section>
 </main>
-<footer>Made by Global Pick Hub — useful finds, honest demos. Free &amp; open source (MIT).</footer>
+<footer>
+Made by <a href="https://github.com/globalpickhub">Global Pick Hub</a> — useful finds, honest demos.<br>
+Full written playbook: <a href="https://github.com/globalpickhub/cartoon-video-skill">SKILL.md on GitHub</a> ·
+More creator templates: <a href="https://globalpickhub.github.io/template-store/">Template Store</a><br>
+Free &amp; open source (MIT). Original characters only — never copy existing shows.
+</footer>
 <script>
 const $=id=>document.getElementById(id);
-const clean=s=>s.trim().replace(/\s+/g,' ');
-const STYLE='2D flat cartoon style, thick clean outlines, soft pastel colours, bright natural light';
-function generate(){
-  const hero=clean($('hero').value)||'Milo';
-  const heroLook=clean($('heroLook').value)||'small round orange fox cub, teal scarf, big amber eyes, cream belly';
-  const side=clean($('sidekick').value)||'Pip';
-  const sideLook=clean($('sideLook').value)||'tiny blue bird with a yellow cap';
-  const setting=clean($('setting').value)||'a sunny forest clearing with a wooden bridge over a stream';
-  const lesson=clean($('lesson').value)||'asking for help is brave';
-  const problem=clean($('problem').value)||'something goes wrong and they have to fix it together';
-  const n=+$('duration').value;
-  const H=`${hero}, ${heroLook}`, S=`${side}, ${sideLook}`;
-  const beats=[
-    ['HOOK',`${hero} stops suddenly — ${problem}.`,`${hero}: "Oh no! Look at that!"`,'wide shot, surprised expressions','birds stop chirping, soft gasp'],
-    ['WANT',`${hero} tries the quick, easy way first.`,`${hero}: "Easy! Watch this!"`,'medium shot, confident pose','cheerful music, quick footsteps'],
-    ['FAIL',`The easy way fails in a funny, harmless way. ${side} flutters around worried.`,`${side}: "I knew it! I knew it!"`,'close-up on funny faces','comic slide-whistle, gentle splash'],
-    ['TRY AGAIN',`${hero} tries once more, slower, but still alone. It almost works.`,`${hero}: "Almost... almost..."`,'medium shot, determined expression','music builds, creaking wood'],
-    ['TURN',`${side} has an idea and calls the others to help.`,`${side}: "Wait — together! We can do it together!"`,'wide shot, friends arriving','warm music swell'],
-    ['TEAMWORK',`Everyone works together, each doing one small job.`,`${hero}: "One, two, three — push!"`,'wide shot, happy teamwork','rhythmic music, happy chatter'],
-    ['PAYOFF',`It works! ${hero} and ${side} celebrate.`,`${hero}: "We did it! ${lesson[0].toUpperCase()+lesson.slice(1)}."`,'close-up, big smiles','happy music, cheering'],
-    ['END CARD',`${hero} waves at the camera with ${side} on the shoulder.`,`${side}: "See you next time!"`,'medium shot, waving at camera','soft outro music'],
-    ['BONUS GAG',`${side} does one last silly dance and everyone laughs.`,`${hero}: "Ha! Never change, ${side}."`,'close-up, laughing','giggles, music ends']
-  ];
-  // pick n beats, always keeping hook first and payoff near the end
-  const picked = n===5 ? [beats[0],beats[1],beats[2],beats[4],beats[6]]
-               : n===7 ? [beats[0],beats[1],beats[2],beats[3],beats[4],beats[5],beats[6]]
-               : beats;
-  const per=Math.round((n*6.5)/n);
-  let lines=[
-`CARTOON STORYBOARD — ${hero} & ${side}`,
-`Setting: ${setting}`,
-`Lesson: ${lesson}`,
-``,
-`CHARACTER SHEET (repeat exactly in every prompt)`,
-`Hero: ${H}`,
-`Sidekick: ${S}`,
-`Style: ${STYLE}`,
-``];
-  picked.forEach((b,i)=>{
-    lines.push(
-`SCENE ${i+1} — ${b[0]} (~${per}s)`,
-`Visual: ${b[1]}`,
-`Dialogue: ${b[2]}`,
-`Prompt: ${H} and ${S}, in ${setting}. ${b[1]} Camera: ${b[3]}. ${STYLE}.`,
-`Sound: ${b[4]}`,
-``);
-  });
-  lines.push(
-`SUBTITLES: large bold rounded font, 2-4 words at a time, white with thick black outline, key word in gold (#D4AF37), lower-middle.`,
-`END CARD: Global Pick Hub — Subscribe for more.`);
-  return lines.join('\n');
+const clean=s=>(s||'').trim().replace(/\s+/g,' ');
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const DUR={'30':{n:6,per:5,label:'30 seconds'},'60':{n:10,per:6,label:'60 seconds'},'180':{n:24,per:7.5,label:'3 minutes'},'300':{n:40,per:7.5,label:'5 minutes'}};
+const GENRE={comedy:'Comedy',adventure:'Adventure',mystery:'Mystery',educational:'Educational',slice:'Slice of life / friendship'};
+const AGE={'2-4':'2-4 years','5-7':'5-7 years','8-12':'8-12 years',family:'Family / all ages'};
+function fmt(sec){sec=Math.round(sec);return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
+function updateScenes(){const d=DUR[$('duration').value];$('scenesOut').value='Auto: '+d.n+' scenes × ~'+d.per+'s'}
+$('duration').addEventListener('change',updateScenes);updateScenes();
+
+function beats(c){
+  const H=c.hero,S=c.side;
+  const genreGag={
+    comedy:H+' slips, spins once, and lands sitting down with a surprised blink. Nobody is hurt — it is pure slapstick.',
+    adventure:'A gust of wind whooshes past and '+S+' holds on tight, eyes huge, as they spot a harder path ahead.',
+    mystery:'A strange little sound comes from nearby. '+H+' and '+S+' freeze and look at each other — what was that?',
+    educational:H+' counts the steps out loud, one by one, pointing at each — and realises one step is missing.',
+    slice:S+' offers a snack break. They sit together for a quiet, friendly moment before trying again.'
+  }[c.genre];
+  const B={
+  hook:{t:'HOOK',v:H+' stops suddenly, eyes wide — '+c.problem+'. '+S+' bumps gently into '+H+' from behind.',d:[H+': "Oh no! Look at that!"',S+': "What happened?!"'],cam:'Wide shot, full bodies, problem clearly visible',snd:'Music stops, birds go quiet, soft gasp',expr:'surprised open-mouth expressions'},
+  setup:{t:'SETUP',v:H+' looks around '+c.setting+' and points at the problem, thinking hard. '+S+' circles it, inspecting.',d:[H+': "We have to fix this."',S+': "But how? How?"'],cam:'Medium shot, slow push-in',snd:'Gentle curious music, footsteps',expr:'thoughtful, determined expressions'},
+  want:{t:'WANT — EASY WAY',v:H+' puffs up proudly and tries the quick, easy, solo way first. '+S+' watches, unsure.',d:[H+': "Easy! Watch this!"',S+': "'+H+', wait…"'],cam:'Medium shot, confident hero pose, low angle',snd:'Cheerful confident music',expr:'confident grin on '+H+', worried look on '+S},
+  fail:{t:'FAIL',v:'The easy way fails in a funny, harmless way. '+H+' lands sitting down, blinking. '+S+' flutters around in a panic.',d:[S+': "I knew it! I knew it!"',H+': "Okay… not easy."'],cam:'Close-up on funny faces, then pull back',snd:'Comic slide-whistle, soft thud, giggles',expr:'dizzy surprised face, comic panic'},
+  tryagain:{t:'TRY AGAIN',v:H+' tries once more, slower and more careful, but still alone. It almost works — then wobbles.',d:[H+': "Almost… almost…"',S+': "Careful, careful!"'],cam:'Medium shot, gentle handheld energy',snd:'Music builds, creaking, held breath',expr:'intense concentration, tongue-out focus'},
+  fail2:{t:'FAIL BIGGER',v:'It fails again, bigger and sillier. '+genreGag,d:[S+': "Again?! Really?!"',H+': "Hmm. Something is missing."'],cam:'Wide shot so the whole gag reads clearly',snd:'Bigger comic effect, music wobble',expr:'silly shocked expressions'},
+  gag:{t:'FUNNY MOMENT',v:S+' tries to help in the silliest possible way and ends up tangled / upside down, grinning. '+H+' cannot stop laughing.',d:[S+': "I am helping! See?"',H+': "Ha! Best helper ever."'],cam:'Close-up, static camera, gag inside the frame',snd:'Boing, giggles, playful music',expr:'upside-down grin, laughing eyes'},
+  search:{t:'LOOK FOR HELP',v:H+' and '+S+' look around '+c.setting+' for tools or friends who could help. They spot exactly what they need.',d:[H+': "We need help. And that!"',S+': "I will go and ask!"'],cam:'Pan following their gaze across the setting',snd:'Hopeful music, distant friendly sounds',expr:'hopeful, eyes lighting up'},
+  low:{t:'LOW POINT',v:'Everything is quiet. '+H+' sits down, ears/shoulders drooping. '+S+' sits beside '+H+', close and kind.',d:[H+': "I cannot do it alone."',S+': "Then do not. I am here."'],cam:'Slow push-in to close-up, gentle light',snd:'Music softens to almost silence',expr:'sad but tender expressions'},
+  turn:{t:'TURN — THE IDEA',v:S+' jumps up with a big idea, pointing and explaining fast. '+H+'s face lights up.',d:[S+': "Wait! Together! We do it together!"',H+': "Together we can!"'],cam:'Medium shot, energy rising, slight low angle',snd:'Warm music swell, idea "ding"',expr:'excited idea face, sparkling eyes'},
+  plan:{t:'THE PLAN',v:H+' draws the plan in the dirt / points step by step. Everyone nods. Each character gets one small job.',d:[H+': "You do this. I do that."',S+': "And I do the counting!"'],cam:'Over-the-shoulder toward the plan, then faces',snd:'Determined, rhythmic music starts',expr:'focused, nodding, ready'},
+  team:{t:'TEAMWORK',v:'Everyone works together, each doing one small job in rhythm. It starts to work!',d:[H+': "One, two, three — go!"',S+': "It is working! Working!"'],cam:'Wide shot, full teamwork visible',snd:'Rhythmic happy music, teamwork sounds',expr:'happy effort, encouraging smiles'},
+  team2:{t:'TEAMWORK — ALMOST THERE',v:'One last push together. '+H+' encourages everyone; '+S+' cheers the loudest.',d:[H+': "Almost there! Together!"',S+': "Go, go, go!"'],cam:'Push-in from wide to medium',snd:'Music climax building',expr:'determined joy'},
+  montage:{t:'MONTAGE',v:'Quick happy montage: small jobs done one by one, high-fives, progress visible in every cut.',d:[S+': "Done! Done! And done!"'],cam:'Fast cuts: close-up, medium, wide, close-up',snd:'Upbeat montage music, pops and chimes',expr:'proud, busy, smiling'},
+  payoff:{t:'PAYOFF',v:'It works! '+H+' and '+S+' celebrate with a jump and a hug/high-five in '+c.setting+'.',d:[H+': "We did it!"',S+': "Together we did it!"'],cam:'Pull back to wide celebration shot',snd:'Happy music peak, cheering',expr:'big joyful smiles, arms up'},
+  moral:{t:'MORAL',v:H+' looks at the camera, calm and proud, '+S+' beside '+H+'.',d:[H+': "'+cap(c.lesson)+'."'],cam:'Close-up, gentle push-in, soft light',snd:'Music softens; half-second silence before the line',expr:'warm proud smile, direct eye contact'},
+  end:{t:'END CARD',v:H+' waves at the camera with '+S+' beside, both grinning. Channel name and subscribe text appear.',d:[S+': "See you next time!"'],cam:'Medium shot, waving at camera, centred',snd:'Soft outro music',expr:'friendly waving smiles'}
+  };
+  return B;
 }
-$('gen').onclick=()=>{$('out').textContent=generate()};
-$('copy').onclick=async()=>{await navigator.clipboard.writeText($('out').textContent);$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy all',1500)};
+function sequence(n,B){
+  let keys;
+  if(n<=6)keys=['hook','want','fail','turn','payoff','end'];
+  else if(n<=10)keys=['hook','want','fail','tryagain','fail2','turn','plan','team','payoff','end'];
+  else keys=['hook','setup','want','fail','gag','tryagain','fail2','search','low','turn','plan','team','gag','team2','montage','payoff','moral','end'];
+  const extra=['tryagain','gag','team','search','fail2','montage','team2','plan'];
+  let i=0;
+  while(keys.length<n){keys.splice(keys.length-2,0,extra[i%extra.length]);i++}
+  return keys.slice(0,n).map(k=>B[k]);
+}
+function generate(){
+  const c={
+    hero:clean($('hero').value)||'Milo',
+    heroLook:clean($('heroLook').value)||'small round orange fox cub, cream belly and cream tail tip, big round amber eyes, triangle ears with dark brown tips, wearing a teal knitted scarf, chubby toddler proportions',
+    side:clean($('sidekick').value)||'Pip',
+    sideLook:clean($('sideLook').value)||'tiny round blue bird, yellow cap, small orange beak, short round body',
+    heroTrait:clean($('heroTrait').value)||'brave, cheerful, a little too confident',
+    sideTrait:clean($('sideTrait').value)||'nervous, funny, fast-talking',
+    setting:clean($('setting').value)||'a sunny forest clearing with a wooden bridge over a clear stream',
+    problem:clean($('problem').value)||'the bridge planks are broken and they must cross the stream',
+    lesson:(clean($('lesson').value)||'asking for help is brave').replace(/\.$/,''),
+    genre:$('genre').value, age:$('age').value,
+    dur:DUR[$('duration').value], aspect:$('aspect').value, style:$('style').value
+  };
+  const H=c.hero+', '+c.heroLook, S=c.side+', '+c.sideLook;
+  const is3d=c.style.indexOf('3D')>-1;
+  const NEG='different character, changed outfit, changed colours, extra limbs, extra fingers, deformed hands, deformed face, blurry, low quality, '+(is3d?'':'realistic photo, 3D render, ')+'watermark, text, logo, scary, dark horror mood, duplicated character, two heads';
+  const scenes=sequence(c.dur.n,beats(c));
+  const ageNote={'2-4':'Very simple words, 2-5 words per line, repeat key words, gentle pace, no sarcasm.','5-7':'Short lines, 3-8 words, one idea per line, simple everyday vocabulary.','8-12':'Lines up to ~12 words, light wordplay allowed, still one idea per line.',family:'Clear lines everyone follows; humour works for kids and adults, nothing sarcastic for little ones.'}[c.age];
+  const L=[];
+  L.push('CARTOON PRODUCTION PLAN — '+c.hero+' & '+c.side);
+  L.push('Genre: '+GENRE[c.genre]+' | Audience: '+AGE[c.age]+' | Duration: '+c.dur.label+' ('+c.dur.n+' scenes × ~'+c.dur.per+'s) | Format: '+c.aspect);
+  L.push('Setting: '+c.setting);
+  L.push('Problem (hook): '+c.problem);
+  L.push('Lesson: '+cap(c.lesson)+'.');
+  L.push('');
+  L.push('=== CHARACTER SHEET (locked — paste verbatim into every prompt) ===');
+  L.push('HERO: '+H);
+  L.push('  Personality: '+c.heroTrait+' | Voice: bright, confident, medium pitch, medium pace | Catchphrase: "Together we can!"');
+  L.push('SIDEKICK: '+S);
+  L.push('  Personality: '+c.sideTrait+' | Voice: higher, faster, comic timing | Catchphrase: "Oh no, oh no!"');
+  L.push('STYLE LINE (locked): '+c.style);
+  L.push('SETTING LINE (locked): '+c.setting);
+  L.push('RULES: same outfit, same colours, same proportions in every scene. Only action, expression, pose and camera change. Copy-paste the locked lines — never retype them.');
+  L.push('');
+  L.push('=== NEGATIVE PROMPT (paste into every generation) ===');
+  L.push(NEG);
+  L.push('');
+  L.push('=== STORY BEATS ===');
+  L.push('Hook (problem in first 3s) → Want (easy solo try) → Fail (funny, harmless) → Turn (idea / lesson) → Payoff (teamwork wins + moral once) → End card.');
+  L.push('');
+  L.push('=== SCENE TABLE ===');
+  scenes.forEach((b,i)=>{
+    const t0=i*c.dur.per,t1=(i+1)*c.dur.per;
+    L.push('');
+    L.push('SCENE '+(i+1)+' — '+b.t+'  ['+fmt(t0)+'–'+fmt(t1)+', ~'+c.dur.per+'s]');
+    L.push('Visual:   '+b.v);
+    L.push('Dialogue: '+b.d.join('  '));
+    L.push('Camera:   '+b.cam);
+    L.push('Prompt:   '+H+', and '+S+', '+b.v+' '+b.expr+', in '+c.setting+', '+b.cam.toLowerCase()+', bright natural light, '+c.style+', same character design as reference, '+(c.aspect==='9:16'?'vertical 9:16 composition, subject centred, headroom and subtitle space at bottom':'wide 16:9 composition')+'.');
+    L.push('Negative: '+NEG);
+    L.push('Sound:    '+b.snd);
+  });
+  L.push('');
+  L.push('=== VOICE DIRECTION ===');
+  L.push(c.hero+': bright, confident, medium pitch, cheerful, medium pace. '+c.side+': higher, faster, nervous-funny, big reactions.');
+  L.push('One voice per character for the whole series — note the exact voice/settings so future episodes match.');
+  L.push('Dialogue rule for '+AGE[c.age]+': '+ageNote);
+  L.push('One speaker at a time. Under 1 second of silence at each scene change. Music 12–18 dB under dialogue.');
+  L.push('');
+  L.push('=== SUBTITLES ===');
+  L.push('Large bold rounded font, 2–4 words at a time, synced to voice, exact spelling. White text, thick black outline, ONE key word in gold (#D4AF37). Lower-middle, clear of platform buttons. Gentle pop-in, no flashing.');
+  L.push('Moral subtitle example: "'+cap(c.lesson).split(' ').slice(0,3).join(' ')+'" → key word in gold.');
+  L.push('');
+  L.push('=== SOUND & MUSIC ===');
+  L.push('One cheerful original/licensed instrumental bed; dip under dialogue, lift at payoff. Natural sounds matched to visuals (birds, footsteps, water). One comic effect per fail. Half-second silence before the moral line.');
+  L.push('');
+  L.push('=== TITLE IDEAS ===');
+  L.push('1. '+c.hero+' and the Big Problem!');
+  L.push('2. Oh No! Can '+c.hero+' Fix It?');
+  L.push('3. '+cap(c.lesson)+' | '+c.hero+' Cartoon');
+  L.push('4. '+c.hero+' & '+c.side+': Together We Can!');
+  L.push('5. '+c.hero+' Learns: '+cap(c.lesson));
+  L.push('Thumbnail / first frame: one big expressive face, the problem clearly visible, max 3 huge words of text, readable at small size. For Shorts, scene 1 IS the thumbnail.');
+  L.push('Description: one sentence story + one sentence lesson + channel line. Tags: '+c.hero.toLowerCase()+', cartoon for kids, '+c.lesson+', '+GENRE[c.genre].toLowerCase()+', moral story, short cartoon.');
+  L.push('');
+  L.push('=== QUALITY CHECKLIST ===');
+  L.push('[ ] Hook/problem visible in first 3 seconds');
+  L.push('[ ] Locked character lines pasted verbatim in every prompt; outfit/colours/proportions identical');
+  L.push('[ ] One action per scene; expression words in every prompt; shot size changes every scene');
+  L.push('[ ] Dialogue short for the age group; moral said once, clearly, at the end');
+  L.push('[ ] Same voices as previous episodes; pauses under 1s at scene changes');
+  L.push('[ ] Subtitles on every line: 2–4 words, white/black outline, gold key word');
+  L.push('[ ] Music under voice; checked on phone speaker + muted autoplay');
+  L.push('[ ] No text/logos/watermarks/copyrighted designs in frames; original characters only');
+  L.push('[ ] End card: channel name + "Subscribe for more"');
+  L.push('');
+  L.push('Made with the free Cartoon Video Skill by Global Pick Hub — https://globalpickhub.github.io/cartoon-video-skill/');
+  return {text:L.join('\n'),c};
+}
+let lastText='';
+$('gen').onclick=()=>{
+  const r=generate();lastText=r.text;$('out').textContent=r.text;
+  const st=$('stats');st.hidden=false;
+  st.innerHTML='';
+  [['Scenes',r.c.dur.n],['Duration',r.c.dur.label],['Genre',GENRE[r.c.genre]],['Audience',AGE[r.c.age]],['Format',r.c.aspect]].forEach(p=>{
+    const d=document.createElement('span');d.className='stat';d.innerHTML=p[0]+': <b></b>';d.querySelector('b').textContent=p[1];st.appendChild(d);
+  });
+  $('out').scrollIntoView({behavior:'smooth',block:'nearest'});
+};
+$('preset').onclick=()=>{
+  $('hero').value='Milo';
+  $('heroLook').value='small round orange fox cub, cream belly and cream tail tip, big round amber eyes, triangle ears with dark brown tips, wearing a teal knitted scarf, chubby toddler proportions';
+  $('sidekick').value='Pip';
+  $('sideLook').value='tiny round blue bird, yellow cap, small orange beak, short round body';
+  $('heroTrait').value='brave, cheerful, a little too confident';
+  $('sideTrait').value='nervous, funny, fast-talking';
+  $('setting').value='a sunny forest clearing with a wooden bridge over a clear stream';
+  $('problem').value='the bridge planks are broken and they must cross the stream';
+  $('lesson').value='asking for help is brave';
+  $('genre').value='comedy';$('age').value='5-7';$('duration').value='60';$('aspect').value='9:16';
+  $('style').selectedIndex=0;updateScenes();$('gen').click();
+};
+$('clear').onclick=()=>{
+  ['hero','heroLook','sidekick','sideLook','heroTrait','sideTrait','setting','problem','lesson'].forEach(id=>$(id).value='');
+  $('genre').value='comedy';$('age').value='5-7';$('duration').value='60';$('aspect').value='9:16';$('style').selectedIndex=0;
+  updateScenes();lastText='';$('stats').hidden=true;
+  $('out').textContent='Cleared. Fill in your hero and press Generate — or load the example.';
+};
+$('copy').onclick=async()=>{
+  const t=lastText||$('out').textContent;
+  try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied ✓';}
+  catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();$('copy').textContent='Copied ✓';}
+  setTimeout(()=>$('copy').textContent='Copy all',1600);
+};
+$('download').onclick=()=>{
+  const t=lastText||$('out').textContent;
+  const name=(clean($('hero').value)||'cartoon').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-storyboard.txt';
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));
+  a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
 </script>
 </body>
 </html>
