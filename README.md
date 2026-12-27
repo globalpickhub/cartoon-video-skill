@@ -11,7 +11,7 @@ we use ourselves — built to production quality, not a toy demo.
 ## What it does
 
 Give it a hero, a sidekick, a setting, a problem and a lesson — plus genre,
-audience age, duration (30s / 60s / 3 min / 5 min), format (9:16 or 16:9)
+audience age, duration (30s / 60s Shorts, 3 / 5 / 6–7 / 10 min episodes, 30–35 min compilations) and format (nursery rhyme song, moral/Islamic-friendly song-story, no-dialogue slapstick, animated story, vehicle learning song, Shorts cutdown), format (9:16 or 16:9)
 and art style — and it builds a complete production plan:
 
 - **Character sheet** — locked description lines (outfit, colours, proportions)
@@ -34,6 +34,28 @@ and art style — and it builds a complete production plan:
   checklist** — everything needed before you press render.
 - **Copy all** or **download the plan as a .txt file**. One-click example
   preset (Milo the fox cub & Pip the bird) shows a finished plan instantly.
+
+## Demo video
+
+`demo.mp4` in this repo is a 16:9 motion-graphics demo made with this
+skill's own workflow (original character, animated subtitles, voiceover) —
+see what a plan from this skill turns into.
+
+## Format analysis
+
+[ANALYSIS.md](ANALYSIS.md) breaks down what makes top kids' formats work —
+nursery rhymes, moral songs, no-dialogue slapstick, long animated stories,
+vehicle learning songs — and how this skill matches that quality bar with
+100% original characters and songs. Honest note inside: a skill produces
+scripts/storyboards/prompts; rendering needs image/video/voice tools.
+
+## Use it in Claude
+
+Download [SKILL.md](SKILL.md), attach it to a Claude project (or add it as a
+Claude Skill named `cartoon-video`), then prompt e.g. *"Using the skill,
+make a 3-minute nursery rhyme about colors, audience 2–4"* or *"plan a
+6-minute no-dialogue slapstick episode with scene prompts."* Full install
+guide + prompt examples: SKILL.md section 24.
 
 ## SKILL.md — the full playbook
 

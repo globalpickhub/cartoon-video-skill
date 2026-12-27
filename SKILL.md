@@ -449,3 +449,187 @@ Deliver in this order:
 Free browser tool that generates this plan for you:
 https://globalpickhub.github.io/cartoon-video-skill/
 More creator templates: https://globalpickhub.github.io/template-store/
+
+---
+
+# PRO UPGRADE — Long + Short, Songs, Slapstick, Compilations
+
+The sections above cover the core Short/episode workflow. The pro sections
+below extend the same system to the formats that dominate kids' YouTube:
+nursery-rhyme songs, moral/Islamic-friendly songs, no-dialogue slapstick,
+long animated stories, vehicle learning songs, and 30–35 minute compilations.
+Format analysis behind these structures: see `ANALYSIS.md` in this repo.
+
+**Honest capability note (tell every buyer/user):** this skill produces the
+complete production plan — script, original lyrics, storyboard, image/video
+prompts, voice direction, subtitles, sound cues, thumbnail/title. Rendering
+the actual video still needs image/video generation tools (or hand animation),
+a voice/singing tool and an editor. The skill makes every render attempt
+production-ready; it does not render by itself, and "unlimited finished
+videos from a skill alone" is never promised.
+
+## 16. Format picker (choose ONE per video)
+
+| Format | Best length | Audience | Core engine |
+|---|---|---|---|
+| Nursery rhyme song | 2–3 min (Short cut 30–60s) | 1–4 | One concept, chorus repeated |
+| Moral / Islamic-friendly song-story | 3–5 min | 3–8 | Situation → lesson sung → right choice |
+| No-dialogue slapstick | 6–7 min episode | 4–12, worldwide | One want, escalating visual gags |
+| Animated story episode | 10 min | 5–12 | Problem → attempts → lesson by experience |
+| Vehicle learning song | 2–3 min | 1–5 | Cute vehicle meets shapes/colors/numbers |
+| Shorts (any format, vertical) | 30s / 60s | all | Hook + one gag/concept + loop ending |
+
+## 17. Duration map (long + short)
+
+| Duration | Scenes | Structure |
+|---|---|---|
+| 30s Short | 5–6 | Hook → gag/concept → payoff → loop back to hook frame |
+| 60s Short | 9–10 | Hook → want → fail → fail funnier → turn → payoff → moral |
+| 3 min song/story | 24–30 | Intro hook → verse/attempt 1 → chorus/turn → verse/attempt 2 → chorus → finale |
+| 6–7 min episode | 55–70 | Full gag chain or story: setup, rule-of-three escalation, twist, payoff |
+| 10 min story | 85–100 | Setup, 3 complications, subplot gag every 2–3 min, low point, lesson, resolution, recap |
+| 30–35 min compilation | 5 episodes | 5 finished 6–7 min episodes (or 10 songs) + chapter markers, one end card |
+
+Scene length stays 5–8 seconds at every duration. Long videos are not
+slower — they are more scenes of the same pace.
+
+## 18. Character bible (series level)
+
+Extend the character sheet (section 3) into a series bible kept across ALL
+episodes: locked lines, colour hex codes, outfit, voice name/settings,
+catchphrase, personality do/don't list, home setting line, and one reference
+portrait per character. Rules: never redesign mid-series; new outfit =
+new locked line used consistently from then on; thumbnail must use the bible
+design; sidekick silhouette must contrast the hero (big/tiny, round/pointy).
+
+## 19. Song & lyric structure (original lyrics only)
+
+- **Never** copy existing nursery rhymes, melodies or lyrics. Write original
+  words; if a melody is needed, describe an original one ("cheerful original
+  melody, simple 4-note chorus, clap-along beat") for the music tool.
+- **Structure:** Hook line (0–5s, concept named) → Verse 1 (item 1) →
+  Chorus (concept repeated, call-and-response) → Verse 2 (item 2) →
+  Chorus → Verse 3 (item 3) → Final chorus (all items) → gentle outro.
+- **Lyric rules:** 4–6 words per line for toddlers, rhyme the line endings,
+  repeat the key word 3× per chorus, one new item per verse, action words
+  kids can copy (clap, jump, point, count on fingers).
+- **Moral song variant:** verse = situation, chorus = the value in one
+  repeatable line ("Tell the truth, tell the truth, every day"), final verse
+  = right choice + happy result.
+- **Singing direction:** warm friendly female or child-like voice, clear
+  diction, slightly slower than speech, smile in the voice; backing music
+  simple (piano/ukulele + soft beat), 12–18 dB under the vocal.
+
+Worked mini-example (original, vehicle learning):
+```text
+HOOK:   "Vroom vroom, look and see! Shapes are riding here with me!"
+VERSE:  "A round round wheel goes rolling by, round like the sun up in the sky!"
+CHORUS: "What shape is this? Say it with me — CIRCLE! Circle, one two three!"
+```
+(Then square window, triangle roof sign, final chorus naming all three.)
+
+## 20. Format playbooks
+
+### 20.1 Nursery rhyme song
+Concept list first (colors/numbers/habits), one per verse. Character points
+at the item, item fills the screen for 2s, chorus repeats with clapping.
+Background simple and bright. End: all items together + wave goodbye.
+
+### 20.2 Moral / Islamic-friendly song-story
+Daily-life situation (sharing, honesty, helping parents, cleanliness,
+kindness to animals) → gentle wrong choice (no shame, no scary punishment)
+→ kind guide (parent/teacher/friend) sings the lesson → right choice →
+happy ending, chorus repeats the value. Respectful, family-safe tone;
+religious references only if the creator asks, always accurate and gentle.
+
+### 20.3 No-dialogue slapstick
+Zero dialogue: story told by action, expression, music stings and SFX.
+One clear want in shot 1. Gag chain: attempt → fail → bigger attempt →
+silliest fail → twist (the want arrives in an unexpected way, or the
+sidekick gets it). Exaggerated expressions in every prompt ("eyes huge,
+mouth O-shape"), squash-and-stretch words ("squashes flat, springs back").
+Works in every country — no dubbing needed. 6–7 min episodes compile to
+30–35 min (section 21).
+
+### 20.4 Animated story episode (10 min)
+Role-reversal or "what if" hook in 15s. Three complications with rising
+stakes, subplot gag every 2–3 min, low point near 70%, lesson learned by
+experience, warm resolution, moral recap + next-episode tease.
+
+### 20.5 Vehicle learning song
+Vehicle character with locked design (body color, eye style, accessory).
+Drive → meet item → verse names it → chorus call-and-response → next item →
+parade/race finale with all items. Engine/horn sounds as rhythm.
+
+### 20.6 Shorts cutdown
+Take the single best gag/chorus, hook frame first, captions burned in,
+end frame matches start frame for a clean loop. One Short per episode/song
+minimum — Shorts feed the long videos.
+
+## 21. Compilation chaptering (30–35 min)
+
+1. Pick 5 finished episodes (same series) or 10 songs; order strongest first.
+2. 3-second title card between episodes (episode name + character), no long
+   intros — retention dies in gaps.
+3. YouTube chapters: `00:00 Episode 1 title` etc., first chapter at 00:00,
+   at least 3 chapters, each ≥10s.
+4. Thumbnail: hero face + "35 MIN" style duration badge + one gag object.
+5. Title formula: `[Hero] [Theme] Compilation | 35 Minutes of [Format]`.
+6. Pin a comment asking favourite episode; end screen links the playlist.
+
+## 22. Thumbnail & title formulas per format
+
+- Song: big face + concept object, ≤3 words; title `[Concept] Song for Kids | [Hero]`.
+- Moral: child + emotion + value word; title `[Value] Song — [Situation] | Kids Moral Story`.
+- Slapstick: mid-gag freeze frame, huge expression, no text or 2 words;
+  title `[Hero] and the [Want]! Funny Cartoon`.
+- Story: two characters + curiosity; title `A Day as [Role]?! | [Hero] Animated Story`.
+- Vehicle: vehicle face + shape; title `Learn [Shapes] with [Vehicle] | Nursery Rhymes`.
+- Compilation: face + duration badge; title as section 21.
+Never promise in the title what the video does not show.
+
+## 23. Worked example per format (one line each, expand with section 14 format)
+
+- **Rhyme:** "Milo Learns Colors" — red apple verse, blue bird (Pip) verse,
+  yellow sun verse, chorus "What color is this? Say it with me!"
+- **Moral song:** "The Honest Coin" — Milo finds a coin, guide sings honesty
+  chorus, returns it, owner rewards kindness with a shared picnic.
+- **Slapstick:** "Milo and the Last Berry" — 6 min, zero dialogue, berry
+  rolls away through escalating gags, Pip ends up wearing it as a hat.
+- **Story:** "A Day as Parents" — Milo and Pip care for baby chicks for a
+  day, 3 complications, learn why parents get tired, warm ending.
+- **Vehicle:** "Bibo the Bus Learns Shapes" — circle wheel, square window,
+  triangle sign, parade finale.
+- **Short:** 30s cut of the berry gag, loop ending, gold-keyword captions.
+
+## 24. Install & use in Claude (for buyers)
+
+1. Download `SKILL.md` (free lite version on GitHub; pro pack from the
+   Global Pick Hub Template Store includes filled templates per format).
+2. In Claude: open a project / attach the file, or paste its contents and
+   say "Follow this Cartoon Video Skill for everything in this chat."
+   (Claude Skills users: add it as a skill named `cartoon-video`.)
+3. Prompt examples:
+   - "Using the skill, make a 3-minute nursery rhyme about colors. Hero:
+     Milo the fox cub. Audience 2–4."
+   - "Using the skill, plan a 6-minute no-dialogue slapstick episode,
+     scene table with prompts, no dialogue."
+   - "Using the skill, turn these 5 episodes into a 35-minute compilation
+     plan with chapters and thumbnail text."
+   - "Using the skill, write original lyrics for a moral song about
+     honesty for ages 5–7, then the scene table."
+4. Paste each scene prompt into your image/video tool keeping locked lines
+   untouched; generate voices with the voice sheet; edit, subtitle, run the
+   checklist (section 12 + 25).
+
+## 25. Pro quality checklist (add to section 12)
+
+- [ ] One format, one concept/value/want — nothing mixed
+- [ ] Song: original lyrics, chorus repeats concept, call-and-response present
+- [ ] Slapstick: story readable with sound off AND with picture off (SFX)
+- [ ] Long episode: new visual/gag at least every 8s, subplot beat every 2–3 min
+- [ ] Compilation: chapters correct, strongest episode first, no dead gaps
+- [ ] Character bible respected; thumbnail matches bible design
+- [ ] Title uses searchable concept keywords, delivers exactly what it promises
+- [ ] Shorts cutdown made from the best moment, loop ending, captions burned in
+- [ ] Everything original — no copied characters, songs, lyrics or artwork

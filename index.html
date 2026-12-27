@@ -61,7 +61,7 @@ footer a{color:var(--navy2);font-weight:650}
 <span class="badge"><b>Free</b> forever</span>
 <span class="badge">No sign-up</span>
 <span class="badge">Runs in your browser</span>
-<span class="badge">30s to 5 min</span>
+<span class="badge">30s Short to 35 min compilation</span>
 <span class="badge">Consistent characters</span>
 </div>
 </header>
@@ -101,6 +101,16 @@ footer a{color:var(--navy2);font-weight:650}
 <option value="slice">Slice of life / friendship</option>
 </select></div>
 </div>
+<div class="row"><div><label for="format">Format</label>
+<select id="format">
+<option value="story" selected>Animated story / moral episode</option>
+<option value="rhyme">Nursery rhyme song (colors/numbers/habits)</option>
+<option value="moral">Moral / Islamic-friendly song-story</option>
+<option value="slapstick">No-dialogue slapstick (worldwide, no dubbing)</option>
+<option value="vehicle">Vehicle learning song (shapes/colors)</option>
+<option value="short">Shorts cutdown (vertical, loop ending)</option>
+</select></div>
+<div><label for="concept">Song concept <small>(songs only, e.g. colors: red, blue, yellow)</small></label><input id="concept" placeholder="e.g. shapes: circle, square, triangle" autocomplete="off"></div></div>
 <div class="row3">
 <div><label for="age">Audience age</label>
 <select id="age">
@@ -115,6 +125,9 @@ footer a{color:var(--navy2);font-weight:650}
 <option value="60" selected>60 seconds (Short)</option>
 <option value="180">3 minutes (episode)</option>
 <option value="300">5 minutes (episode)</option>
+<option value="420">6–7 minutes (slapstick episode)</option>
+<option value="600">10 minutes (long story)</option>
+<option value="2100">30–35 minutes (compilation of 5 episodes)</option>
 </select></div>
 <div><label for="aspect">Format</label>
 <select id="aspect">
@@ -175,7 +188,8 @@ Free &amp; open source (MIT). Original characters only — never copy existing s
 const $=id=>document.getElementById(id);
 const clean=s=>(s||'').trim().replace(/\s+/g,' ');
 const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
-const DUR={'30':{n:6,per:5,label:'30 seconds'},'60':{n:10,per:6,label:'60 seconds'},'180':{n:24,per:7.5,label:'3 minutes'},'300':{n:40,per:7.5,label:'5 minutes'}};
+const DUR={'30':{n:6,per:5,label:'30 seconds'},'60':{n:10,per:6,label:'60 seconds'},'180':{n:24,per:7.5,label:'3 minutes'},'300':{n:40,per:7.5,label:'5 minutes'},'420':{n:60,per:7,label:'6-7 minutes'},'600':{n:86,per:7,label:'10 minutes'},'2100':{n:5,per:420,label:'30-35 minute compilation (5 episodes)'}};
+const FORMAT={story:'Animated story / moral episode',rhyme:'Nursery rhyme song',moral:'Moral / Islamic-friendly song-story',slapstick:'No-dialogue slapstick',vehicle:'Vehicle learning song',short:'Shorts cutdown'};
 const GENRE={comedy:'Comedy',adventure:'Adventure',mystery:'Mystery',educational:'Educational',slice:'Slice of life / friendship'};
 const AGE={'2-4':'2-4 years','5-7':'5-7 years','8-12':'8-12 years',family:'Family / all ages'};
 function fmt(sec){sec=Math.round(sec);return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
@@ -233,7 +247,7 @@ function generate(){
     setting:clean($('setting').value)||'a sunny forest clearing with a wooden bridge over a clear stream',
     problem:clean($('problem').value)||'the bridge planks are broken and they must cross the stream',
     lesson:(clean($('lesson').value)||'asking for help is brave').replace(/\.$/,''),
-    genre:$('genre').value, age:$('age').value,
+    genre:$('genre').value, age:$('age').value, format:$('format').value, concept:clean($('concept').value)||'colors: red, blue, yellow',
     dur:DUR[$('duration').value], aspect:$('aspect').value, style:$('style').value
   };
   const H=c.hero+', '+c.heroLook, S=c.side+', '+c.sideLook;
@@ -243,7 +257,7 @@ function generate(){
   const ageNote={'2-4':'Very simple words, 2-5 words per line, repeat key words, gentle pace, no sarcasm.','5-7':'Short lines, 3-8 words, one idea per line, simple everyday vocabulary.','8-12':'Lines up to ~12 words, light wordplay allowed, still one idea per line.',family:'Clear lines everyone follows; humour works for kids and adults, nothing sarcastic for little ones.'}[c.age];
   const L=[];
   L.push('CARTOON PRODUCTION PLAN — '+c.hero+' & '+c.side);
-  L.push('Genre: '+GENRE[c.genre]+' | Audience: '+AGE[c.age]+' | Duration: '+c.dur.label+' ('+c.dur.n+' scenes × ~'+c.dur.per+'s) | Format: '+c.aspect);
+  L.push('Format: '+FORMAT[c.format]+' | Genre: '+GENRE[c.genre]+' | Audience: '+AGE[c.age]+' | Duration: '+c.dur.label+' ('+c.dur.n+' scenes × ~'+c.dur.per+'s) | Format: '+c.aspect);
   L.push('Setting: '+c.setting);
   L.push('Problem (hook): '+c.problem);
   L.push('Lesson: '+cap(c.lesson)+'.');
@@ -267,7 +281,7 @@ function generate(){
   scenes.forEach((b,i)=>{
     const t0=i*c.dur.per,t1=(i+1)*c.dur.per;
     L.push('');
-    L.push('SCENE '+(i+1)+' — '+b.t+'  ['+fmt(t0)+'–'+fmt(t1)+', ~'+c.dur.per+'s]');
+    L.push((c.dur.per>=420?'EPISODE '+(i+1)+' (plan each with this tool at 6-7 min)':'SCENE '+(i+1)+' — '+b.t)+'  ['+fmt(t0)+'–'+fmt(t1)+']');
     L.push('Visual:   '+b.v);
     L.push('Dialogue: '+b.d.join('  '));
     L.push('Camera:   '+b.cam);
@@ -298,6 +312,37 @@ function generate(){
   L.push('Thumbnail / first frame: one big expressive face, the problem clearly visible, max 3 huge words of text, readable at small size. For Shorts, scene 1 IS the thumbnail.');
   L.push('Description: one sentence story + one sentence lesson + channel line. Tags: '+c.hero.toLowerCase()+', cartoon for kids, '+c.lesson+', '+GENRE[c.genre].toLowerCase()+', moral story, short cartoon.');
   L.push('');
+  L.push('');
+  L.push('=== FORMAT NOTES: '+FORMAT[c.format].toUpperCase()+' ===');
+  if(c.format==='rhyme'||c.format==='vehicle'){
+    L.push('Concept: '+c.concept+'. One item per verse, chorus repeats the concept with call-and-response.');
+    L.push('ORIGINAL LYRIC SKELETON (write your own words/melody — never copy existing rhymes):');
+    L.push('HOOK: "Come and sing, look and see! '+cap(c.concept.split(':')[0])+' are here with me!"');
+    L.push('VERSE (per item): name the item, point at it, item fills screen 2s, action kids can copy (clap/point/count).');
+    L.push('CHORUS: "What is this? Say it with me!" + item name repeated 3x. Final chorus: all items together.');
+    if(c.format==='vehicle')L.push('Vehicle is a character: locked body color/eyes/accessory in every prompt. Drive -> meet item -> verse -> chorus -> next item -> parade finale. Engine/horn sounds as rhythm.');
+    L.push('Singing: warm friendly voice, clear diction, simple original melody, music 12-18 dB under vocal.');
+  } else if(c.format==='moral'){
+    L.push('Structure: daily situation -> gentle wrong choice (no shame) -> kind guide sings the lesson -> right choice -> happy ending.');
+    L.push('Chorus = the value in one repeatable line: "'+cap(c.lesson)+', every day!" Original lyrics only.');
+    L.push('Respectful family-safe tone. One value per video.');
+  } else if(c.format==='slapstick'){
+    L.push('ZERO dialogue: story by action, expression, music stings and SFX. Works worldwide, no dubbing.');
+    L.push('One clear want in shot 1; gag chain fail -> fail bigger -> fail silliest -> twist ending.');
+    L.push('Every prompt: exaggerated expression + squash-and-stretch words. Replace dialogue lines above with SFX cues.');
+  } else if(c.format==='short'){
+    L.push('Vertical 9:16, hook frame first, burned-in captions, end frame matches start frame for a clean loop.');
+  } else {
+    L.push('Long story: hook in 15s, 3 complications, subplot gag every 2-3 min, low point near 70%, lesson by experience, moral recap.');
+  }
+  if($('duration').value==='2100'){
+    L.push('');
+    L.push('=== COMPILATION PLAN (30-35 min) ===');
+    L.push('5 finished episodes, strongest first. 3s title card between episodes, no long intros.');
+    for(let e=1;e<=5;e++)L.push('Chapter '+(e)+': '+fmt((e-1)*420)+' Episode '+e+' — [title] ('+c.hero+' & '+c.side+')');
+    L.push('YouTube chapters start 00:00, one per episode. Thumbnail: hero face + duration badge + one gag object.');
+    L.push('Title: '+c.hero+' Compilation | 35 Minutes of Cartoon Fun. Pin comment: favourite episode?');
+  }
   L.push('=== QUALITY CHECKLIST ===');
   L.push('[ ] Hook/problem visible in first 3 seconds');
   L.push('[ ] Locked character lines pasted verbatim in every prompt; outfit/colours/proportions identical');
@@ -332,12 +377,12 @@ $('preset').onclick=()=>{
   $('setting').value='a sunny forest clearing with a wooden bridge over a clear stream';
   $('problem').value='the bridge planks are broken and they must cross the stream';
   $('lesson').value='asking for help is brave';
-  $('genre').value='comedy';$('age').value='5-7';$('duration').value='60';$('aspect').value='9:16';
+  $('genre').value='comedy';$('age').value='5-7';$('duration').value='60';$('aspect').value='9:16';$('format').value='story';$('concept').value='';
   $('style').selectedIndex=0;updateScenes();$('gen').click();
 };
 $('clear').onclick=()=>{
   ['hero','heroLook','sidekick','sideLook','heroTrait','sideTrait','setting','problem','lesson'].forEach(id=>$(id).value='');
-  $('genre').value='comedy';$('age').value='5-7';$('duration').value='60';$('aspect').value='9:16';$('style').selectedIndex=0;
+  $('genre').value='comedy';$('age').value='5-7';$('duration').value='60';$('aspect').value='9:16';$('format').value='story';$('concept').value='';$('style').selectedIndex=0;
   updateScenes();lastText='';$('stats').hidden=true;
   $('out').textContent='Cleared. Fill in your hero and press Generate — or load the example.';
 };
